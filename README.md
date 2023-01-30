@@ -20,6 +20,7 @@ whether it's a character/weapon)
 - The number of rolls the player has rolled so far
 - The number of rolls needed until the next 5 star
 - The percentage chance of getting a 5 star on the next roll
+- A player's history and be able to reload it
 
 **Who will use it?**
 
@@ -34,4 +35,16 @@ after I get the character, because I will want another character in the next few
 
 # User Stories
 
-- As a user, I want to be able to create a roll, and add it to a list of past rolls.
+- As a user, I want to be able to add rolls (class X) to RollsHistory (class Y).
+- As a user, I want to be able to view the list of rolls I have done so far
+- As a user, I want to be able to mark a roll as obtained or not by the player
+- As a user, I want to be able to remove a roll from the list
+- As a user, I want to be able to see the number of times a player has rolled, the number of rolls needed until the next
+5 star, and the statistics on how high my chances of getting the 5 star on my next pull is
+
+In the first user story, class X is Roll, and will contain information the following information:
+- Name (the name of the weapon or character)
+- Rarity (3, 4 or 5 stars)
+- Type (weapon or character)
+
+Class Y is RollsHistory and it will be a class that stores multiple Roll objects. 
