@@ -5,10 +5,10 @@
 **Background Information**
 
 Genshin Impact is a popular gatcha game played by approximately 63 million people. In order to get a character or weapon
-in this game, players must "pull" for it. The players can get these pulls by completing quests, events, commissions,
-etc. The characters and weapons are ranked by their rarity - 3, 4 or 5 stars. In every pull, a player is guaranteed that
-it is at least a 3 star. All 3 stars are weapons. A 4 star is guaranteed in every 10 pulls or less, and a 5 star us 
-guaranteed in every 90 pulls or less. All 4 stars and 5 stars can be weapons or character.
+in this game, players must "roll" for it. The players can get these rolls by completing quests, events, commissions,
+etc. The characters and weapons are ranked by their rarity - 3, 4 or 5 stars. In every roll, a player is guaranteed that
+it is at least a 3 star. All 3 stars are weapons. A 4 star is guaranteed in every 10 rolls or less, and a 5 star is 
+guaranteed in every 90 rolls or less. All 4 stars and 5 stars can be weapons or character.
 
 
 
@@ -18,13 +18,13 @@ The application will record:
 - A list of what the player has rolled so far (the type of objects they got, meaning the rarity of the object and 
 whether it's a character/weapon)
 - The number of rolls the player has rolled so far
-- The number of rolls needed until the next 5 star
+- The number of rolls since the last 5 star
 - The percentage chance of getting a 5 star on the next roll
 - A player's history and be able to reload it
 
 **Who will use it?**
 
-Genshin players who want a 5 star character or weapon.
+Genshin players who want a 5 star
 
 **Why is this project of interest to you?**
 
@@ -37,9 +37,9 @@ after I get the character, because I will want another character in the next few
 
 - As a user, I want to be able to add rolls (class X) to RollsHistory (class Y).
 - As a user, I want to be able to view the list of rolls I have done so far
-- As a user, I want to be able to mark a roll as obtained or not by the player
+- As a user, I want to be able to check a roll as obtained or not by the player
 - As a user, I want to be able to remove a roll from the list
-- As a user, I want to be able to see the number of times a player has rolled, the number of rolls needed until the next
+- As a user, I want to be able to see the number of times a player has rolled, the number of rolls used since the last
 5 star, and the statistics on how high my chances of getting the 5 star on my next pull is
 
 In the first user story, class X is Roll, and will contain information the following information:
