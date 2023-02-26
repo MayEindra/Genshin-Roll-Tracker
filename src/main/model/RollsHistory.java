@@ -6,6 +6,10 @@ import java.util.ArrayList;
 public class RollsHistory {
     private ArrayList<Roll> rollsHistory;
 
+    public ArrayList<Roll> getRollsHistoryList() {
+        return this.rollsHistory;
+    }
+
     // MODIFIES: this
     // EFFECTS: initialises RollsHistory as empty list of rolls
     public RollsHistory() {
@@ -40,7 +44,13 @@ public class RollsHistory {
     // EFFECTS: returns a double that represents the percent chance of getting a 5 star on the next roll
     public double chanceOfFiveStar() {
         if (rollsSinceLast() == -1) {
-            return 0;
+            if (rollsSoFar() < 76) {
+                return 0.6;
+            } else if (rollsSoFar() < 90) {
+                return 32.40;
+            } else {
+                return 100;
+            }
         } else if (rollsSinceLast() < 76) {
             return 0.6;
         } else if (rollsSinceLast() < 90) {
@@ -79,6 +89,13 @@ public class RollsHistory {
             if (sameName && sameType && sameRarity) {
                 return true;
             }
+        }
+        return false;
+    }
+
+    public boolean isEmpty() {
+        if (rollsHistory.isEmpty()) {
+            return true;
         }
         return false;
     }

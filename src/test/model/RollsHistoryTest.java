@@ -11,6 +11,8 @@ class RollsHistoryTest {
     public RollsHistory historyOne;
     public RollsHistory historyTwo;
     public RollsHistory historyThree;
+    public RollsHistory historyFour;
+    public RollsHistory historyFive;
     public Roll rollOne;
     public Roll rollTwo;
     public Roll rollThree;
@@ -24,6 +26,8 @@ class RollsHistoryTest {
         historyOne = new RollsHistory();
         historyTwo = new RollsHistory();
         historyThree = new RollsHistory();
+        historyFour = new RollsHistory();
+        historyFive = new RollsHistory();
         rollOne = new Roll("Harbinger of Dawn", threeStar, WEAPON);
         rollTwo = new Roll("Thrilling Tales of Dragon Slayers", threeStar, WEAPON);
         rollThree = new Roll("White Tassel", threeStar, WEAPON);
@@ -74,10 +78,35 @@ class RollsHistoryTest {
 
     @Test
     void testChanceOfFiveStar() {
-        for (int i = 0; i < 76; i++) {
-            historyOne.addRoll(new Roll("Jean", fourStar, CHARACTER));
+        for (int i = 0; i < 90; i++) {
+            historyOne.addRoll(new Roll("Noelle", fourStar, CHARACTER));
         }
+        historyOne.addRoll(rollSeven);
         assertEquals(0.6, historyOne.chanceOfFiveStar());
+
+        for (int i = 0; i < 75; i++) {
+            historyTwo.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        assertEquals(0.6, historyTwo.chanceOfFiveStar());
+
+        for (int i = 0; i < 89; i++) {
+            historyThree.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        assertEquals(32.40, historyThree.chanceOfFiveStar());
+
+        for (int i = 0; i < 90; i++) {
+            historyFour.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        assertEquals(100, historyFour.chanceOfFiveStar());
+
+        for (int i = 0; i < 75; i++) {
+            historyFive.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        historyFive.addRoll(rollSeven);
+        for (int i = 0; i < 76; i++) {
+            historyFive.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        assertEquals(32.40, historyFive.chanceOfFiveStar());
     }
 
     @Test
@@ -109,5 +138,13 @@ class RollsHistoryTest {
         historyThree.addRoll(rollTwo);
         historyThree.addRoll(rollSeven);
         assertFalse(historyThree.isObtained(rollFive));
+    }
+
+    @Test
+    void testIsEmpty() {
+        assertTrue(historyOne.isEmpty());
+
+        historyOne.addRoll(rollSeven);
+        assertFalse(historyOne.isEmpty());
     }
 }
