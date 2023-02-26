@@ -2,6 +2,7 @@ package model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
 
 import static model.Rarity.*;
 import static model.Type.*;
@@ -20,6 +21,7 @@ class RollsHistoryTest {
     public Roll rollFive;
     public Roll rollSix;
     public Roll rollSeven;
+    public Roll rollEight;
 
     @BeforeEach
     void runBefore() {
@@ -35,6 +37,7 @@ class RollsHistoryTest {
         rollFive = new Roll("Sacrificial Sword", fourStar, WEAPON);
         rollSix = new Roll("Al Haitham", fiveStar, CHARACTER);
         rollSeven = new Roll("Skyward Spine", fiveStar, WEAPON);
+        rollEight = new Roll("Skyward Spine", fourStar, WEAPON);
     }
 
     @Test
@@ -138,6 +141,11 @@ class RollsHistoryTest {
         historyThree.addRoll(rollTwo);
         historyThree.addRoll(rollSeven);
         assertFalse(historyThree.isObtained(rollFive));
+
+        historyFour.addRoll(rollOne);
+        historyFour.addRoll(rollSeven);
+        historyFour.addRoll(rollSix);
+        assertFalse(historyFour.isObtained(rollEight));
     }
 
     @Test
@@ -146,5 +154,30 @@ class RollsHistoryTest {
 
         historyOne.addRoll(rollSeven);
         assertFalse(historyOne.isEmpty());
+    }
+
+    @Test
+    void testSetters() {
+        rollSeven.setName("Different name");
+        assertEquals("Different name", rollSeven.getName());
+        rollSix.setRarity(fourStar);
+        assertEquals(fourStar, rollSix.getRarity());
+        rollFive.setType(CHARACTER);
+        assertEquals(CHARACTER, rollFive.getType());
+    }
+
+    @Test
+    void testGetRollsHistoryList() {
+        historyOne.addRoll(rollOne);
+        historyOne.addRoll(rollSeven);
+        historyOne.addRoll(rollSix);
+
+        RollsHistory arrayOne = new RollsHistory();
+        arrayOne.addRoll(rollOne);
+        arrayOne.addRoll(rollSeven);
+        arrayOne.addRoll(rollSix);
+        for (int i = 0; i < historyOne.rollsSoFar(); i++) {
+            assertEquals(arrayOne.getRollsHistoryList().get(i),historyOne.getRollsHistoryList().get(i));
+        }
     }
 }
