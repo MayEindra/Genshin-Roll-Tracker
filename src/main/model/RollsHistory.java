@@ -11,12 +11,12 @@ public class RollsHistory {
     }
 
     // MODIFIES: this
-    // EFFECTS: initialises RollsHistory as empty list of rolls
+    // EFFECTS: initialises userRollList as empty list of rolls
     public RollsHistory() {
         userRollList = new ArrayList<>();
     }
 
-    // MODIFIES: RollsHistory
+    // MODIFIES: userRollList
     // EFFECTS: Adds roll to the end of the list
     public void addRoll(Roll wish) {
         userRollList.add(wish);
@@ -27,7 +27,7 @@ public class RollsHistory {
         return userRollList.size();
     }
 
-    // REQUIRES: RollsHistory is not empty
+    // REQUIRES: userRollList is not empty
     // EFFECTS: returns an int that represents the number of rolls since the last 5 star
     //          if there is no five star in history, return -1
     public int rollsSinceLastFiveStar() {
@@ -61,20 +61,21 @@ public class RollsHistory {
     }
 
     // REQUIRES: the list is not empty
-    // MODIFIES: RollsHistory
+    // MODIFIES: userRollList
     // EFFECTS: removes the Roll at the end of the list
     public void removeLatestRoll() {
         userRollList.remove(userRollList.size() - 1);
     }
 
+    // Gotten from lab 5
     // REQUIRES: the list is not empty
-    // MODIFIES: rollsHistory
+    // MODIFIES: userRollList
     // EFFECTS: removes the Roll at the end of the list and returns it
     public Roll getNextRoll() {
         return userRollList.remove(userRollList.size() - 1);
     }
 
-    // EFFECTS: true if the item has been obtained at least once, false otherwise
+    // EFFECTS: outputs true if the item has been obtained at least once, false otherwise
     public boolean isObtained(Roll wish) {
         boolean sameType;
         boolean sameName;
@@ -93,6 +94,8 @@ public class RollsHistory {
         return false;
     }
 
+    // Gotten from lab 5
+    //EFFECTS: outputs true if the user roll list is empty, false otherwise
     public boolean isEmpty() {
         if (userRollList.isEmpty()) {
             return true;
