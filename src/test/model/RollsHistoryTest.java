@@ -2,7 +2,6 @@ package model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.util.ArrayList;
 
 import static model.Rarity.*;
 import static model.Type.*;
@@ -65,7 +64,7 @@ class RollsHistoryTest {
         historyOne.addRoll(rollOne);
         historyOne.addRoll(rollSeven);
         historyOne.addRoll(rollSix);
-        assertEquals(0, historyOne.rollsSinceLast());
+        assertEquals(0, historyOne.rollsSinceLastFiveStar());
 
         historyTwo.addRoll(rollOne);
         historyTwo.addRoll(rollTwo);
@@ -75,12 +74,12 @@ class RollsHistoryTest {
         historyTwo.addRoll(rollSix);
         historyTwo.addRoll(rollThree);
         historyTwo.addRoll(rollFour);
-        assertEquals(2, historyTwo.rollsSinceLast());
+        assertEquals(2, historyTwo.rollsSinceLastFiveStar());
 
         historyThree.addRoll(rollOne);
         historyThree.addRoll(rollTwo);
         historyThree.addRoll(rollFive);
-        assertEquals(-1, historyThree.rollsSinceLast());
+        assertEquals(-1, historyThree.rollsSinceLastFiveStar());
     }
 
     @Test
@@ -188,7 +187,7 @@ class RollsHistoryTest {
         arrayOne.addRoll(rollSeven);
         arrayOne.addRoll(rollSix);
         for (int i = 0; i < historyOne.rollsSoFar(); i++) {
-            assertEquals(arrayOne.getRollsHistoryList().get(i),historyOne.getRollsHistoryList().get(i));
+            assertEquals(arrayOne.getUserRollList().get(i),historyOne.getUserRollList().get(i));
         }
     }
 }

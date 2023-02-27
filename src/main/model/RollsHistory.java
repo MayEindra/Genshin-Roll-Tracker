@@ -4,36 +4,36 @@ import java.util.ArrayList;
 
 // Represents a list of all the rolls done so far
 public class RollsHistory {
-    private ArrayList<Roll> rollsHistory;
+    private ArrayList<Roll> userRollList;
 
-    public ArrayList<Roll> getRollsHistoryList() {
-        return this.rollsHistory;
+    public ArrayList<Roll> getUserRollList() {
+        return this.userRollList;
     }
 
     // MODIFIES: this
     // EFFECTS: initialises RollsHistory as empty list of rolls
     public RollsHistory() {
-        rollsHistory = new ArrayList<>();
+        userRollList = new ArrayList<>();
     }
 
     // MODIFIES: RollsHistory
     // EFFECTS: Adds roll to the end of the list
     public void addRoll(Roll wish) {
-        rollsHistory.add(wish);
+        userRollList.add(wish);
     }
 
     // EFFECTS: returns an int that represents the number of total rolls done so far
     public int rollsSoFar() {
-        return rollsHistory.size();
+        return userRollList.size();
     }
 
     // REQUIRES: RollsHistory is not empty
     // EFFECTS: returns an int that represents the number of rolls since the last 5 star
     //          if there is no five star in history, return -1
-    public int rollsSinceLast() {
+    public int rollsSinceLastFiveStar() {
         int numRollsCounted = 0;
         for (int i = rollsSoFar() - 1; i >= 0; i--) {
-            if (rollsHistory.get(i).getRarity().equals(Rarity.fiveStar)) {
+            if (userRollList.get(i).getRarity().equals(Rarity.fiveStar)) {
                 return numRollsCounted;
             }
             numRollsCounted++;
@@ -43,7 +43,7 @@ public class RollsHistory {
 
     // EFFECTS: returns a double that represents the percent chance of getting a 5 star on the next roll
     public double chanceOfFiveStar() {
-        if (rollsSinceLast() == -1) {
+        if (rollsSinceLastFiveStar() == -1) {
             if (rollsSoFar() < 76) {
                 return 0.6;
             } else if (rollsSoFar() < 90) {
@@ -51,9 +51,9 @@ public class RollsHistory {
             } else {
                 return 100;
             }
-        } else if (rollsSinceLast() < 76) {
+        } else if (rollsSinceLastFiveStar() < 76) {
             return 0.6;
-        } else if (rollsSinceLast() < 90) {
+        } else if (rollsSinceLastFiveStar() < 90) {
             return 32.40;
         } else {
             return 100;
@@ -64,14 +64,14 @@ public class RollsHistory {
     // MODIFIES: RollsHistory
     // EFFECTS: removes the Roll at the end of the list
     public void removeLatestRoll() {
-        rollsHistory.remove(rollsHistory.size() - 1);
+        userRollList.remove(userRollList.size() - 1);
     }
 
     // REQUIRES: the list is not empty
     // MODIFIES: rollsHistory
     // EFFECTS: removes the Roll at the end of the list and returns it
     public Roll getNextRoll() {
-        return rollsHistory.remove(rollsHistory.size() - 1);
+        return userRollList.remove(userRollList.size() - 1);
     }
 
     // EFFECTS: true if the item has been obtained at least once, false otherwise
@@ -82,9 +82,9 @@ public class RollsHistory {
 
         for (int i = rollsSoFar() - 1; i >= 0; i--) {
 
-            sameName = rollsHistory.get(i).getName().equals(wish.getName());
-            sameRarity = rollsHistory.get(i).getRarity().equals(wish.getRarity());
-            sameType = rollsHistory.get(i).getType().equals(wish.getType());
+            sameName = userRollList.get(i).getName().equals(wish.getName());
+            sameRarity = userRollList.get(i).getRarity().equals(wish.getRarity());
+            sameType = userRollList.get(i).getType().equals(wish.getType());
 
             if (sameName && sameType && sameRarity) {
                 return true;
@@ -94,7 +94,7 @@ public class RollsHistory {
     }
 
     public boolean isEmpty() {
-        if (rollsHistory.isEmpty()) {
+        if (userRollList.isEmpty()) {
             return true;
         }
         return false;

@@ -18,16 +18,16 @@ public class RollsTrackerApp {
     public RollsTrackerApp() {
         history = new RollsHistory();
         input = new Scanner(System.in);
-        //input.useDelimiter("\n");
+        input.useDelimiter("\n");
         this.runRollsTrackerApp();
     }
 
     // Gotten from TellerApp
     //Modifies: this
     //Effects:
-    private void runRollsTrackerApp()  {
+    public void runRollsTrackerApp()  {
         boolean keepGoing = true;
-        String command = null;
+        String command;
 
         while (keepGoing) {
             displayMenu();
@@ -59,7 +59,7 @@ public class RollsTrackerApp {
     // Gotten from TellerApp
     // MODIFIES: this
     // EFFECTS: processes user input
-    private void processUserInput(String command) {
+    public void processUserInput(String command) {
         if (command.equals("a")) {
             doAddRoll();
         } else if (command.equals("p")) {
@@ -77,14 +77,17 @@ public class RollsTrackerApp {
 
     //Modifies: this
     //Effects: Takes user input and adds a roll to the roll history
-    private void doAddRoll() {
-        System.out.print("Please type an integer (3, 4 or 5)\n" + "Enter the rarity of the item: ");
+    public void doAddRoll() {
+        System.out.println("Please type an integer (3, 4 or 5)");
+        System.out.println("Enter the rarity of the item: ");
         Rarity tempRarity = null;
-        if (input.nextInt() == 3) {
+        int userRarityInput = input.nextInt();
+
+        if (userRarityInput == 3) {
             tempRarity = Rarity.threeStar;
-        } else if (input.nextInt() == 4) {
+        } else if (userRarityInput == 4) {
             tempRarity = Rarity.fourStar;
-        } else if (input.nextInt() == 5) {
+        } else if (userRarityInput == 5) {
             tempRarity = Rarity.fiveStar;
         } else {
             System.out.print("Invalid rarity\n");
@@ -96,43 +99,34 @@ public class RollsTrackerApp {
         Type tempType = Type.valueOf(input.next());
 
         Roll tempRoll = new Roll(tempName,tempRarity,tempType);
-
         history.addRoll(tempRoll);
-
         System.out.println("Roll added to history\n");
     }
 
     //Modifies: this
     //Effects: Prints our user's roll history
-    private void doPrintRolls() {
-        for (Roll rolls: this.history.getRollsHistoryList()) {
+    public void doPrintRolls() {
+        for (Roll rolls: this.history.getUserRollList()) {
             System.out.println("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
                     + " |" + " Type: " + rolls.getType());
         }
+        System.out.println();
     }
 
     //Modifies: this
     //Effects: Takes user input checks if inputted item has been obtained before
-    private void doCheckObtained() {
-        System.out.print("Please type an integer (3, 4 or 5)\n" + "Enter the rarity of the item: ");
-        Rarity tempRarity = null;
-        if (input.nextInt() == 3) {
-            tempRarity = Rarity.threeStar;
-        } else if (input.nextInt() == 4) {
-            tempRarity = Rarity.fourStar;
-        } else if (input.nextInt() == 5) {
-            tempRarity = Rarity.fiveStar;
-        } else {
-            System.out.print("Invalid rarity\n");
-            doCheckObtained();
-        }
+    public void doCheckObtained() {
+        System.out.println("Please type an integer (3, 4 or 5)");
+        System.out.println("Enter the rarity of the item: ");
+        Rarity tempRarity = nextRarity();
+
         System.out.print("Enter the name of the item: ");
         String tempName = input.next();
+
         System.out.print("Please write in all caps (CHARACTER or WEAPON)\n" + "Enter the type of item: ");
         Type tempType = Type.valueOf(input.next());
 
         Roll tempRoll = new Roll(tempName,tempRarity,tempType);
-
         if (history.isObtained(tempRoll)) {
             System.out.print("Item has been obtained at least once\n");
         } else {
@@ -140,9 +134,27 @@ public class RollsTrackerApp {
         }
     }
 
+    private Rarity nextRarity() {
+        Rarity tempRarity = null;
+        int userRarityInput = input.nextInt();
+        if (userRarityInput == 3) {
+            tempRarity = Rarity.threeStar;
+        } else if (userRarityInput == 4) {
+            tempRarity = Rarity.fourStar;
+        } else if (userRarityInput == 5) {
+            tempRarity = Rarity.fiveStar;
+        } else {
+            System.out.print("Invalid rarity\n");
+            doCheckObtained();
+        }
+        return tempRarity;
+    }
+
+
+
     //Modifies: this
     //Effects: Removes the latest roll from the roll history
-    private void doRemoveRoll() {
+    public void doRemoveRoll() {
         if (history.isEmpty()) {
             System.out.println("No rolls to remove\n");
         } else {
@@ -153,15 +165,14 @@ public class RollsTrackerApp {
 
     //Modifies: this
     //Effects: Prints out statistics using the rolls history
-    private void doStatistics() {
+    public void doStatistics() {
         System.out.print("The number of rolls done so far: " + history.rollsSoFar() + "\n");
         System.out.print("Your chances of getting a five star on the next pull: " + history.chanceOfFiveStar() + "\n");
-        if (history.rollsSinceLast() == -1) {
-            System.out.print("The number of rolls done since the last five star item: "
-                    + history.rollsSoFar() + "\n");
+        if (history.rollsSinceLastFiveStar() == -1) {
+            System.out.print("You have not obtained a single five star item yet\n");
         } else {
             System.out.print("The number of rolls done since the last five star item: "
-                    + history.rollsSinceLast() + "\n");
+                    + history.rollsSinceLastFiveStar() + "\n");
         }
     }
 
