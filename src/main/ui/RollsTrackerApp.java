@@ -12,11 +12,11 @@ import model.Roll;
 // Rolls Tracker application which will allow the user to keep track of the rolls done so far
 public class RollsTrackerApp {
     private final Scanner input;
-    private final RollsHistory history;
+    private final RollsHistory rollsHistory;
 
     //EFFECTS: Run the Rolls Tracker Application
     public RollsTrackerApp() {
-        history = new RollsHistory();
+        rollsHistory = new RollsHistory();
         input = new Scanner(System.in);
         input.useDelimiter("\n");
         runRollsTrackerApp();
@@ -106,7 +106,7 @@ public class RollsTrackerApp {
         Type tempType = nextType1();
 
         Roll tempRoll = new Roll(tempName,tempRarity,tempType);
-        history.addRoll(tempRoll);
+        rollsHistory.addRoll(tempRoll);
         System.out.println("Roll added to history\n");
     }
 
@@ -127,7 +127,7 @@ public class RollsTrackerApp {
 
     //EFFECTS: Prints the user's roll history
     public void doPrintRolls() {
-        for (Roll rolls: this.history.getUserRollList()) {
+        for (Roll rolls: this.rollsHistory.getUserRollList()) {
             System.out.println("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
                     + " |" + " Type: " + rolls.getType());
         }
@@ -147,7 +147,7 @@ public class RollsTrackerApp {
         Type tempType = nextType();
 
         Roll tempRoll = new Roll(tempName,tempRarity,tempType);
-        if (history.isObtained(tempRoll)) {
+        if (rollsHistory.isObtained(tempRoll)) {
             System.out.print("Item has been obtained at least once\n");
         } else {
             System.out.print("Item has not been obtained\n");
@@ -190,23 +190,24 @@ public class RollsTrackerApp {
     //MODIFIES: this
     //EFFECTS: Removes the latest roll from the roll history
     public void doRemoveRoll() {
-        if (history.isEmpty()) {
+        if (rollsHistory.isEmpty()) {
             System.out.println("No rolls to remove\n");
         } else {
-            history.removeLatestRoll();
+            rollsHistory.removeLatestRoll();
             System.out.println("Latest roll has been removed from history\n");
         }
     }
 
     //EFFECTS: Prints out statistics using the rolls history
     public void doStatistics() {
-        System.out.print("The number of rolls done so far: " + history.rollsSoFar() + "\n");
-        System.out.print("Your chances of getting a five star on the next pull: " + history.chanceOfFiveStar() + "\n");
-        if (history.rollsSinceLastFiveStar() == -1) {
+        System.out.print("The number of rolls done so far: " + rollsHistory.rollsSoFar() + "\n");
+        System.out.print("Your chances of getting a five star on the next pull: "
+                + rollsHistory.chanceOfFiveStar() + "\n");
+        if (rollsHistory.rollsSinceLastFiveStar() == -1) {
             System.out.print("You have not obtained a single five star item yet\n");
         } else {
             System.out.print("The number of rolls done since the last five star item: "
-                    + history.rollsSinceLastFiveStar() + "\n");
+                    + rollsHistory.rollsSinceLastFiveStar() + "\n");
         }
     }
 

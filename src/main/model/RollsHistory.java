@@ -97,9 +97,6 @@ public class RollsHistory {
     // Gotten from lab 5
     //EFFECTS: outputs true if the user roll list is empty, false otherwise
     public boolean isEmpty() {
-        if (userRollList.isEmpty()) {
-            return true;
-        }
-        return false;
+        return this.userRollList.isEmpty();
     }
 }
