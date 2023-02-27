@@ -14,6 +14,7 @@ class RollsHistoryTest {
     public RollsHistory historyThree;
     public RollsHistory historyFour;
     public RollsHistory historyFive;
+    public RollsHistory historySix;
     public Roll rollOne;
     public Roll rollTwo;
     public Roll rollThree;
@@ -22,6 +23,7 @@ class RollsHistoryTest {
     public Roll rollSix;
     public Roll rollSeven;
     public Roll rollEight;
+    public Roll rollNine;
 
     @BeforeEach
     void runBefore() {
@@ -30,6 +32,7 @@ class RollsHistoryTest {
         historyThree = new RollsHistory();
         historyFour = new RollsHistory();
         historyFive = new RollsHistory();
+        historySix = new RollsHistory();
         rollOne = new Roll("Harbinger of Dawn", threeStar, WEAPON);
         rollTwo = new Roll("Thrilling Tales of Dragon Slayers", threeStar, WEAPON);
         rollThree = new Roll("White Tassel", threeStar, WEAPON);
@@ -38,6 +41,7 @@ class RollsHistoryTest {
         rollSix = new Roll("Al Haitham", fiveStar, CHARACTER);
         rollSeven = new Roll("Skyward Spine", fiveStar, WEAPON);
         rollEight = new Roll("Skyward Spine", fourStar, WEAPON);
+        rollNine = new Roll("Skyward Spine", fourStar, CHARACTER);
     }
 
     @Test
@@ -110,6 +114,12 @@ class RollsHistoryTest {
             historyFive.addRoll(new Roll("Noelle", fourStar, CHARACTER));
         }
         assertEquals(32.40, historyFive.chanceOfFiveStar());
+
+        historySix.addRoll(rollSeven);
+        for (int i = 0; i < 90; i++) {
+            historySix.addRoll(new Roll("Noelle", fourStar, CHARACTER));
+        }
+        assertEquals(100, historySix.chanceOfFiveStar());
     }
 
     @Test
@@ -146,6 +156,7 @@ class RollsHistoryTest {
         historyFour.addRoll(rollSeven);
         historyFour.addRoll(rollSix);
         assertFalse(historyFour.isObtained(rollEight));
+        assertFalse(historyFour.isObtained(rollNine));
     }
 
     @Test
