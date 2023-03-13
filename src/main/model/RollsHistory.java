@@ -105,6 +105,7 @@ public class RollsHistory implements Writable {
     }
 
     @Override
+    // Effects: Take class members and convert into JSON objects
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("userRollList", rollsHistoryToJson());

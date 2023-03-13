@@ -7,18 +7,29 @@ import model.Rarity;
 import model.RollsHistory;
 import model.Type;
 import model.Roll;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
 
 // Rolls Tracker application which will allow the user to keep track of the rolls done so far
 public class RollsTrackerApp {
+    private static final String JSON_STORE = "./data/rollshistory.json";
     private final Scanner input;
-    private final RollsHistory rollsHistory;
+    private RollsHistory rollsHistory;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     //EFFECTS: Run the Rolls Tracker Application
-    public RollsTrackerApp() {
+    public RollsTrackerApp() throws FileNotFoundException {
         rollsHistory = new RollsHistory();
         input = new Scanner(System.in);
         input.useDelimiter("\n");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runRollsTrackerApp();
     }
 
@@ -47,6 +58,7 @@ public class RollsTrackerApp {
     // Gotten from TellerApp
     // MODIFIES: this
     // EFFECTS: processes user input
+    @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     public void processUserInput(String command) {
         switch (command) {
             case "a":
@@ -64,6 +76,12 @@ public class RollsTrackerApp {
             case "s":
                 doStatistics();
                 break;
+            case "v":
+                saveRollsHistory();
+                break;
+            case "l": 
+                loadRollsHistory();
+                break;
             default:
                 System.out.println("Invalid Selection");
                 break;
@@ -74,11 +92,13 @@ public class RollsTrackerApp {
     //EFFECTS: Displays the menu of options to the user
     public void displayMenu() {
         System.out.println("Please select from:");
-        System.out.println("\ta -> add a roll");
-        System.out.println("\tp -> print your roll history");
+        System.out.println("\ta --> add a roll");
+        System.out.println("\tp --> print your roll history");
         System.out.println("\to --> view if a roll is obtained");
-        System.out.println("\tr ->  remove the latest roll");
+        System.out.println("\tr -->  remove the latest roll");
         System.out.println("\ts --> view statistics");
+        System.out.println("\tv --> save current rolls history");
+        System.out.println("\tl --> load saved rolls history");
         System.out.println("\tq -> quit");
     }
 
@@ -208,6 +228,29 @@ public class RollsTrackerApp {
         } else {
             System.out.print("The number of rolls done since the last five star item: "
                     + rollsHistory.rollsSinceLastFiveStar() + "\n");
+        }
+    }
+
+    // EFFECTS: saves the RollsHistory to file
+    private void saveRollsHistory() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(rollsHistory);
+            jsonWriter.close();
+            System.out.println("Saved current rolls history to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads RollsHistory from file
+    private void loadRollsHistory() {
+        try {
+            rollsHistory = jsonReader.read();
+            System.out.println("Loaded " + "previously saved rolls history " + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 

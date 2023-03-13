@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
-//CREDIT TO THINGAMAJI PROJECT EXAMPLE ON EDX
+//CREDIT TO THINGAMAJIG PROJECT EXAMPLE ON EDX
 public class JsonReader {
     private String source;
 
