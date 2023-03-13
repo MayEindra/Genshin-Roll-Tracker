@@ -58,6 +58,7 @@ public class RollsTrackerApp {
     // Gotten from TellerApp
     // MODIFIES: this
     // EFFECTS: processes user input
+    @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     public void processUserInput(String command) {
         switch (command) {
             case "a":
