@@ -38,9 +38,11 @@ after I get the character, because I will want another character in the next few
 - As a user, I want to be able to add rolls (class X) to RollsHistory (class Y).
 - As a user, I want to be able to view the list of rolls I have done so far
 - As a user, I want to be able to check a roll as obtained or not by the player
-- As a user, I want to be able to remove a roll from the list
+- As a user, I want to be able to remove the latest roll from the list
 - As a user, I want to be able to see the number of times a player has rolled, the number of rolls used since the last
 5 star, and the statistics on how high my chances of getting the 5 star on my next pull is
+- As a user, I want to be able to save my current roll history (if I so choose)
+- As a user, I want to be able to be able to load my previous roll history from file (if I so choose)
 
 In the first user story, class X is Roll, and will contain information the following information:
 - Name (the name of the weapon or character)
