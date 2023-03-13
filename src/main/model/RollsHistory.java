@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a list of all the rolls done so far
-public class RollsHistory {
+public class RollsHistory implements Writable {
     private ArrayList<Roll> userRollList;
 
     public ArrayList<Roll> getUserRollList() {
@@ -99,4 +103,22 @@ public class RollsHistory {
     public boolean isEmpty() {
         return this.userRollList.isEmpty();
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("userRollList", rollsHistoryToJson());
+        return json;
+    }
+
+    // EFFECTS: returns userRollList in this RollsHistory as a JSON array
+    private JSONArray rollsHistoryToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Roll roll: userRollList) {
+            jsonArray.put(roll.toJson());
+        }
+        return jsonArray;
+    }
+
+
 }

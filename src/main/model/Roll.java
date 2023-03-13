@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a Roll having a name, rarity and type
-public class Roll {
+public class Roll implements Writable {
     private String name;
     private Rarity rarity;
     private Type type;
@@ -36,6 +39,15 @@ public class Roll {
 
     public void setType(Type type) {
         this.type = type;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json =  new JSONObject();
+        json.put("name",name);
+        json.put("rarity",rarity);
+        json.put("type",type);
+        return json;
     }
 }
 
