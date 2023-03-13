@@ -1,19 +1,12 @@
-{
-  "userRollList": [
+{"userRollList": [
     {
-      "name": "Yelan",
-      "rarity": "fiveStar",
-      "type": "CHARACTER"
+        "name": "a",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-      "name": "Xingqiu",
-      "rarity": "fourStar",
-      "type": "CHARACTER"
-    },
-    {
-      "name": "Debate Club",
-      "rarity": "threeStar",
-      "type": "WEAPON"
+        "name": "Cyno",
+        "type": "CHARACTER",
+        "rarity": "fiveStar"
     }
-  ]
-}
+]}
