@@ -1,12 +1,12 @@
 {"userRollList": [
     {
-        "name": "a",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "A",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     },
     {
-        "name": "Cyno",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
+        "name": "Bo",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     }
 ]}

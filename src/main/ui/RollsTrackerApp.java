@@ -22,6 +22,7 @@ public class RollsTrackerApp {
     private RollsHistory rollsHistory;
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
+    private GUI gui;
 
     //EFFECTS: Run the Rolls Tracker Application
     public RollsTrackerApp() throws FileNotFoundException {
@@ -30,7 +31,8 @@ public class RollsTrackerApp {
         input.useDelimiter("\n");
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        runRollsTrackerApp();
+        gui = new GUI(this);
+        gui.run();
     }
 
     // Gotten from TellerApp
