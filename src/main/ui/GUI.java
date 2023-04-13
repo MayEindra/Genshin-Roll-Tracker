@@ -3,11 +3,15 @@ package ui;
 import model.Rarity;
 import model.Roll;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.Objects;
 
 
@@ -20,10 +24,11 @@ public class GUI extends JFrame implements ListSelectionListener {
     private JSplitPane mainAndPrint;
     private JList listOfOptions;
     private JPanel mainPanel;
-    private final String[] options = {"Add Roll","Save Rolls","Load Rolls"};
+    private final String[] options = {"Add Roll","Remove Roll","Save Rolls","Load Rolls"};
     private JTextField rarityField;
     private JTextField typeField;
     private JTextField nameField;
+    private JTextField removeField;
     private JPanel printInfo;
 
     // All the action listeners
@@ -94,6 +99,9 @@ public class GUI extends JFrame implements ListSelectionListener {
             case "Add Roll" :
                 doAddRoll();
                 break;
+            case "Remove Roll" :
+                doRemoveRoll();
+                break;
             case "Save Rolls" :
                 doSaveRolls();
                 break;
@@ -113,9 +121,9 @@ public class GUI extends JFrame implements ListSelectionListener {
         };
     }
 
-    //Requires: non-negative double
-    //Modifies: this.bank
-    //Effects: deposit and update bank information based on text field input
+    //Requires: valid rarity and type of item
+    //Modifies: this
+    //Effects: add a roll to the list
     private void addRoll(Integer tempInt, String tempString, String tempName) {
         Rarity tempRarity = null;
         model.Type tempType = null;
@@ -183,23 +191,54 @@ public class GUI extends JFrame implements ListSelectionListener {
         button.addActionListener(addRollListener);
     }
 
-    //Effects: Saves the rolls done so far
-    private void doSaveRolls() {
-        ui.saveRollsHistory();
-        mainPanel.setBackground(Color.decode("#0ce23e"));
+    //Effects: Retrieves the information from the user to add rolls
+    private void doRemoveRoll() {
+        ui.getRollsHistory().removeLatestRoll();
+        JLabel removeField = new JLabel("Latest roll removed", SwingConstants.CENTER);
+        mainPanel.add(removeField);
         revalidate();
     }
 
-    //Effects: Construct the prompt asking user for the amount to deposit
-    private void doLoadRolls() {
-        ui.loadRollsHistory();
-        mainPanel.setBackground(Color.decode("#0ce23e"));
-        for (Roll rolls: ui.getRollsHistory().getUserRollList()) {
-            printInfo.add(new JLabel("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
-                    + " |" + " Type: " + rolls.getType()));
-            printInfo.add(new JLabel("   "));
+    //Effects: Saves the rolls done so far
+    private void doSaveRolls() {
+        try {
+            ui.saveRollsHistory();
+            BufferedImage savePic = ImageIO.read(new File("./data/saved.png"));
+            Image saveImage = savePic.getScaledInstance(200, 200, Image.SCALE_DEFAULT);
+            JLabel picture = new JLabel(new ImageIcon(saveImage));
+
+            mainPanel.add(picture);
+            mainPanel.setBackground(Color.decode("#0ce23e"));
+            revalidate();
+
+        } catch (IOException ex) {
+            mainPanel.add(new JLabel("Unable to write to file"));
+            mainPanel.setBackground(Color.decode("#ff2111"));
+            revalidate();
         }
-        revalidate();
+    }
+
+    //Effects: Loads the previous history
+    private void doLoadRolls() {
+        try {
+            ui.loadRollsHistory();
+            BufferedImage savePic = ImageIO.read(new File("./data/load.png"));
+            Image saveImage = savePic.getScaledInstance(200, 200, Image.SCALE_DEFAULT);
+            JLabel picture = new JLabel(new ImageIcon(saveImage));
+
+            mainPanel.add(picture);
+            mainPanel.setBackground(Color.decode("#0ce23e"));
+            for (Roll rolls : ui.getRollsHistory().getUserRollList()) {
+                printInfo.add(new JLabel("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
+                        + " |" + " Type: " + rolls.getType()));
+                printInfo.add(new JLabel("   "));
+            }
+            revalidate();
+        } catch (IOException ex) {
+            mainPanel.add(new JLabel("Unable to write to file"));
+            mainPanel.setBackground(Color.decode("#ff2111"));
+            revalidate();
+        }
     }
 
     //Effects: Repaints the panel

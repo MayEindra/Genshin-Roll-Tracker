@@ -50,3 +50,13 @@ In the first user story, class X is Roll, and will contain information the follo
 - Type (weapon or character)
 
 Class Y is RollsHistory and it will be a class that stores multiple Roll objects. 
+
+# Instructions for users:
+- You can generate the first required action related to adding Xs to a Y by choosing the "Add Roll" option on the menu
+of the UI
+- You can generate the second required action related to adding Xs to a Y by choosing the "Remove Roll" option on the 
+menu of the UI
+- You can locate my visual component by saving or loading the data. The background should turn red and there should be
+a character sticker if successful. The background should turn red if unsuccessful.
+- You can save the state of my application by choosing the "Save Rolls" option on the menu.
+- You can reload the state of my application by choosing the "Load Rolls" option on the menu.

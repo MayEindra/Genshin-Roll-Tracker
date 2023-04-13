@@ -12,17 +12,15 @@ import persistence.JsonWriter;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.List;
-import java.util.Scanner;
 
 // Rolls Tracker application which will allow the user to keep track of the rolls done so far
 public class RollsTrackerApp {
     private static final String JSON_STORE = "./data/rollshistory.json";
     private final Scanner input;
     private RollsHistory rollsHistory;
-    private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
-    private GUI gui;
+    private final JsonWriter jsonWriter;
+    private final JsonReader jsonReader;
+    private final GUI gui;
 
     //EFFECTS: Run the Rolls Tracker Application
     public RollsTrackerApp() throws FileNotFoundException {
@@ -33,6 +31,7 @@ public class RollsTrackerApp {
         jsonReader = new JsonReader(JSON_STORE);
         gui = new GUI(this);
         gui.run();
+        runRollsTrackerApp();
     }
 
     // Gotten from TellerApp

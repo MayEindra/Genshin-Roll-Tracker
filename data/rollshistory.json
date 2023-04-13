@@ -1,27 +1,22 @@
 {"userRollList": [
     {
-        "name": "kkmkl",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
+        "name": "lol",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-        "name": "kkmkl",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
+        "name": "heyl",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-        "name": "kkmkl",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
+        "name": "pppp",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-        "name": "kkmkl",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
-    },
-    {
-        "name": "kkmkl",
-        "type": "CHARACTER",
-        "rarity": "fiveStar"
+        "name": "ff",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     }
 ]}
