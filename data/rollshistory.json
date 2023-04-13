@@ -1,22 +1,17 @@
 {"userRollList": [
     {
-        "name": "lol",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "one1",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     },
     {
-        "name": "heyl",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "one2",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     },
     {
-        "name": "pppp",
-        "type": "WEAPON",
-        "rarity": "threeStar"
-    },
-    {
-        "name": "ff",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "one3",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     }
 ]}

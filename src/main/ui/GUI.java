@@ -168,7 +168,7 @@ public class GUI extends JFrame implements ListSelectionListener {
                 = new JLabel("What is the rarity of the item? Please insert 3, 4 or 5 as the rarity",
                 SwingConstants.CENTER);
         JLabel askItemType
-                = new JLabel("What is the type of the item? Please insert C for character and W for weapon",
+                = new JLabel("What is the type of the item? Please insert c for Character and w for Weapon",
                 SwingConstants.CENTER);
         JLabel askItemName = new JLabel("What is the name of the item?", SwingConstants.CENTER);
         JButton button = new JButton("Enter");
@@ -196,6 +196,12 @@ public class GUI extends JFrame implements ListSelectionListener {
         ui.getRollsHistory().removeLatestRoll();
         JLabel removeField = new JLabel("Latest roll removed", SwingConstants.CENTER);
         mainPanel.add(removeField);
+
+        Component[] components = printInfo.getComponents();
+        Component lastItem = components[components.length - 1];
+        Component lastItem2 = components[components.length - 2];
+        printInfo.remove(lastItem);
+        printInfo.remove(lastItem2);
         revalidate();
     }
 
