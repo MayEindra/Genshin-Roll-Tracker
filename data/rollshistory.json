@@ -18,5 +18,10 @@
         "name": "one",
         "type": "WEAPON",
         "rarity": "threeStar"
+    },
+    {
+        "name": "yuu",
+        "type": "WEAPON",
+        "rarity": "fourStar"
     }
 ]}

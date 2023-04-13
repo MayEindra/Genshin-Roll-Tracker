@@ -1,0 +1,17 @@
+{"userRollList": [
+    {
+        "name": "TTODS",
+        "type": "WEAPON",
+        "rarity": "threeStar"
+    },
+    {
+        "name": "Flute",
+        "type": "WEAPON",
+        "rarity": "fourStar"
+    },
+    {
+        "name": "Jean",
+        "type": "CHARACTER",
+        "rarity": "fiveStar"
+    }
+]}
