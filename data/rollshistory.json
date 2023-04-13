@@ -1,17 +1,22 @@
 {"userRollList": [
     {
-        "name": "one1",
-        "type": "CHARACTER",
-        "rarity": "fourStar"
+        "name": "one",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-        "name": "one2",
-        "type": "CHARACTER",
-        "rarity": "fourStar"
+        "name": "one",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     },
     {
-        "name": "one3",
-        "type": "CHARACTER",
-        "rarity": "fourStar"
+        "name": "one",
+        "type": "WEAPON",
+        "rarity": "threeStar"
+    },
+    {
+        "name": "one",
+        "type": "WEAPON",
+        "rarity": "threeStar"
     }
 ]}

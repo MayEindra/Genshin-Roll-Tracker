@@ -33,6 +33,7 @@ public class GUI extends JFrame implements ListSelectionListener {
 
     // All the action listeners
     ActionListener addRollListener = null;
+    ActionListener removeRollListener = null;
 
     // All the labels for the print section
     private JLabel title;
@@ -111,13 +112,26 @@ public class GUI extends JFrame implements ListSelectionListener {
         }
     }
 
-    //Effects: Sets up the roll when roll is added
+    //Effects: Sets up the roll when roll is added or removed
     public void startAddRollListener() {
         addRollListener = e -> {
             int tempInt = Integer.parseInt(rarityField.getText());
             String tempString = typeField.getText();
             String tempName = nameField.getText();
             addRoll(tempInt, tempString, tempName);
+        };
+
+        removeRollListener = e -> {
+            ui.getRollsHistory().removeLatestRoll();
+            JLabel removeField = new JLabel("Latest roll removed", SwingConstants.CENTER);
+            mainPanel.add(removeField);
+
+            Component[] components = printInfo.getComponents();
+            Component lastItem = components[components.length - 1];
+            Component lastItem2 = components[components.length - 2];
+            printInfo.remove(lastItem);
+            printInfo.remove(lastItem2);
+            revalidate();
         };
     }
 
@@ -193,16 +207,11 @@ public class GUI extends JFrame implements ListSelectionListener {
 
     //Effects: Retrieves the information from the user to add rolls
     private void doRemoveRoll() {
-        ui.getRollsHistory().removeLatestRoll();
-        JLabel removeField = new JLabel("Latest roll removed", SwingConstants.CENTER);
-        mainPanel.add(removeField);
-
-        Component[] components = printInfo.getComponents();
-        Component lastItem = components[components.length - 1];
-        Component lastItem2 = components[components.length - 2];
-        printInfo.remove(lastItem);
-        printInfo.remove(lastItem2);
+        JButton button = new JButton("Remove");
+        mainPanel.add(button);
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(80,80,80,80));
         revalidate();
+        button.addActionListener(removeRollListener);
     }
 
     //Effects: Saves the rolls done so far
