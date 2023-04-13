@@ -1,30 +1,38 @@
 package ui;
 
+import model.Rarity;
+import model.Roll;
+
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Objects;
 
 
 // Represents as the graphical user interface of the application
-public class GUI extends JFrame implements ListSelectionListener,ActionListener {
+public class GUI extends JFrame implements ListSelectionListener {
     private RollsTrackerApp ui;
 
-    private JFrame frame = new JFrame();
-    private JMenuBar mb;
-    private JMenu options;
-    private JMenuItem addRoll;
-    private JMenuItem printRoll;
-    private JMenuItem saveData;
-    private JMenuItem loadData;
-    private JTextArea ta;
-    private JTextField field;
-    private JTextField fieldPrice;
-    private JSplitPane bankInfoAndCurPanel;
-    private JList bankMenuList;
-    private JPanel currPanel;
+    // The pieces of the panel
+    private JSplitPane optionSplitPane;
+    private JSplitPane mainAndPrint;
+    private JList listOfOptions;
+    private JPanel mainPanel;
+    private final String[] options = {"Add Roll","Save Rolls","Load Rolls"};
+    private JTextField rarityField;
+    private JTextField typeField;
+    private JTextField nameField;
+    private JPanel printInfo;
+
+    // All the action listeners
+    ActionListener addRollListener = null;
+
+    // All the labels for the print section
+    private JLabel title;
+    private JLabel subtitle;
+
 
     //Modifies: this
     //Effects: Set title of frame and give access to BankApp ui data
@@ -34,87 +42,170 @@ public class GUI extends JFrame implements ListSelectionListener,ActionListener 
     }
 
     //Modifies: this
-    //Effects: Populate the welcome page for the GUI asking for username
+    //Effects: Runs the ui by showing the appropriate list of options to users
     public void run() {
-        addRoll = new JMenuItem("Add a roll");
-        printRoll = new JMenuItem("Print your roll history");
-        saveData = new JMenuItem("Save current rolls history");
-        loadData = new JMenuItem("Load saved rolls history");
-        addRoll.addActionListener(this);
-        printRoll.addActionListener(this);
-        saveData.addActionListener(this);
-        loadData.addActionListener(this);
-        mb = new JMenuBar();
-        options = new JMenu("Actions");
-        options.add(addRoll);
-        options.add(printRoll);
-        options.add(saveData);
-        options.add(loadData);
-        mb.add(options);
-        // ta = new JTextArea();
-        // ta.setBounds(5,5,360,320);
-        frame.add(mb);
-        // frame.add(ta);
-        frame.setJMenuBar(mb);
-        frame.setLayout(null);
-        frame.setSize(400,400);
-        frame.setVisible(true);
-    }
+        listOfOptions = new JList(options);
+        listOfOptions.addListSelectionListener(this);
 
-    //Requires: designed JPanel
-    //Modifies: this
-    //Effects: add panel to the frame and format with appropriate size
-    public void openFrame(JPanel panel) {
-        // set up the frame and display it
-        add(panel, BorderLayout.CENTER);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        pack();
-        setLocationRelativeTo(null);
+        mainPanel =  new JPanel();
+        mainPanel.setSize(new Dimension(800,600));
+        mainPanel.setLayout(new GridLayout(0, 1));
+
+        printInfo = new JPanel();
+        printingPlayerInfo();
+
+        mainAndPrint = new JSplitPane(JSplitPane.VERTICAL_SPLIT,mainPanel,new JScrollPane(printInfo));
+        mainAndPrint.setDividerLocation(300);
+
+        optionSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, new JScrollPane(listOfOptions), mainAndPrint);
+        optionSplitPane.setDividerLocation(200);
+
+        add(optionSplitPane);
+        setMinimumSize(new Dimension(800,600));
         setVisible(true);
-        setResizable(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        startAddRollListener();
     }
 
+    //Modifies: this
+    //Effects: prints out the list of rolls in a player's history
+    private void printingPlayerInfo() {
+        title = new JLabel("Player's Roll History");
+        subtitle = new JLabel("List of rolls: ");
+        printInfo.setLayout(new GridLayout(0,1));
+        printInfo.add(title);
+        printInfo.add(new JLabel("------------------"));
+        printInfo.add(subtitle);
+        ui.doPrintRolls();
+    }
 
+    // Gotten from the internet
     @Override
     public void valueChanged(ListSelectionEvent e) {
-
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == addRoll) {
-            doAddRoll();
-        }
-        if (e.getSource() == printRoll) {
-            ta.paste();
-        }
-        if (e.getSource() == saveData) {
-            ta.copy();
-        }
-        if (e.getSource() == loadData) {
-            ta.selectAll();
+        if (!e.getValueIsAdjusting()) {
+            repaint();
+            executeOption((String) listOfOptions.getSelectedValue());
         }
     }
 
+    // Effects: Selects an option from the list of options
+    public void executeOption(String options) {
+        switch (options) {
+            case "Add Roll" :
+                doAddRoll();
+                break;
+            case "Save Rolls" :
+                doSaveRolls();
+                break;
+            case "Load Rolls" :
+                doLoadRolls();
+                break;
+        }
+    }
+
+    //Effects: Sets up the roll when roll is added
+    public void startAddRollListener() {
+        addRollListener = e -> {
+            int tempInt = Integer.parseInt(rarityField.getText());
+            String tempString = typeField.getText();
+            String tempName = nameField.getText();
+            addRoll(tempInt, tempString, tempName);
+        };
+    }
+
+    //Requires: non-negative double
     //Modifies: this.bank
-    // Effects: Get user input from JText and display on bank info panel
-    private void doAddRoll() {
-        field = new JTextField(15);
-        fieldPrice =  new JTextField(15);
-        JLabel askForName = new JLabel("What is the name of the item?", SwingConstants.CENTER);
-        JLabel askForRarity = new JLabel("What is the rarity of the item?", SwingConstants.CENTER);
-        JLabel askForType = new JLabel("What is the type of item?", SwingConstants.CENTER);
-        JButton button = new JButton("Done");
+    //Effects: deposit and update bank information based on text field input
+    private void addRoll(Integer tempInt, String tempString, String tempName) {
+        Rarity tempRarity = null;
+        model.Type tempType = null;
+        if (tempInt == 3) {
+            tempRarity = Rarity.threeStar;
+        } else if (tempInt == 4) {
+            tempRarity = Rarity.fourStar;
+        } else if (tempInt == 5) {
+            tempRarity = Rarity.fiveStar;
+        } else {
+            System.out.print("Invalid rarity\n");
+        }
 
+        if (Objects.equals(tempString, "c")) {
+            tempType = model.Type.CHARACTER;
+        } else if (Objects.equals(tempString, "w")) {
+            tempType = model.Type.WEAPON;
+        } else {
+            System.out.print("Invalid Type\n");
+        }
 
-        currPanel.add(askForName);
-        currPanel.add(askForRarity);
-        currPanel.add(askForType);
-        currPanel.add(field);
-        currPanel.add(fieldPrice);
-        currPanel.add(button);
-        currPanel.setBorder(BorderFactory.createEmptyBorder(80,80,80,80));
+        Roll tempRoll = new Roll(tempName,tempRarity,tempType);
+        ui.getRollsHistory().addRoll(tempRoll);
+        System.out.println("Roll added to history\n");
 
+        addRollInsidePanel();
+    }
+
+    private void addRollInsidePanel() {
+        int size = ui.getRollsHistory().rollsSoFar();
+        Roll rolls = ui.getRollsHistory().getUserRollList().get(size - 1);
+        printInfo.add(new JLabel("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
+                + " |" + " Type: " + rolls.getType()));
+        printInfo.add(new JLabel("   "));
         revalidate();
     }
+
+
+    //Effects: Retrieves the information from the user to add rolls
+    private void doAddRoll() {
+        JLabel askItemRarity
+                = new JLabel("What is the rarity of the item? Please insert 3, 4 or 5 as the rarity",
+                SwingConstants.CENTER);
+        JLabel askItemType
+                = new JLabel("What is the type of the item? Please insert C for character and W for weapon",
+                SwingConstants.CENTER);
+        JLabel askItemName = new JLabel("What is the name of the item?", SwingConstants.CENTER);
+        JButton button = new JButton("Enter");
+
+        rarityField = new JTextField(15);
+        typeField =  new JTextField(15);
+        nameField =  new JTextField(15);
+
+
+        mainPanel.add(askItemName);
+        mainPanel.add(nameField);
+        mainPanel.add(askItemRarity);
+        mainPanel.add(rarityField);
+        mainPanel.add(askItemType);
+        mainPanel.add(typeField);
+        mainPanel.add(button);
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(80,80,80,80));
+
+        revalidate();
+        button.addActionListener(addRollListener);
+    }
+
+    //Effects: Saves the rolls done so far
+    private void doSaveRolls() {
+        ui.saveRollsHistory();
+        mainPanel.setBackground(Color.decode("#0ce23e"));
+        revalidate();
+    }
+
+    //Effects: Construct the prompt asking user for the amount to deposit
+    private void doLoadRolls() {
+        ui.loadRollsHistory();
+        mainPanel.setBackground(Color.decode("#0ce23e"));
+        for (Roll rolls: ui.getRollsHistory().getUserRollList()) {
+            printInfo.add(new JLabel("Name: " + rolls.getName() + " |" + " Rarity: " + rolls.getRarity()
+                    + " |" + " Type: " + rolls.getType()));
+            printInfo.add(new JLabel("   "));
+        }
+        revalidate();
+    }
+
+    //Effects: Repaints the panel
+    public void repaint() {
+        mainPanel.removeAll();
+        mainPanel.repaint();
+    }
+
 }

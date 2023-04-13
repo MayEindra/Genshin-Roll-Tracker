@@ -234,7 +234,7 @@ public class RollsTrackerApp {
     }
 
     // EFFECTS: saves the RollsHistory to file
-    private void saveRollsHistory() {
+    public void saveRollsHistory() {
         try {
             jsonWriter.open();
             jsonWriter.write(rollsHistory);
@@ -247,7 +247,7 @@ public class RollsTrackerApp {
 
     // MODIFIES: this
     // EFFECTS: loads RollsHistory from file
-    private void loadRollsHistory() {
+    public void loadRollsHistory() {
         try {
             rollsHistory = jsonReader.read();
             System.out.println("Loaded " + "previously saved rolls history " + " from " + JSON_STORE);
@@ -256,4 +256,7 @@ public class RollsTrackerApp {
         }
     }
 
+    public RollsHistory getRollsHistory() {
+        return this.rollsHistory;
+    }
 }
