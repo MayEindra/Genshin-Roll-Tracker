@@ -24,7 +24,8 @@ public class RollsHistory implements Writable {
     // EFFECTS: Adds roll to the end of the list
     public void addRoll(Roll wish) {
         userRollList.add(wish);
-        EventLog.getInstance().logEvent(new Event("Added a wish to history"));
+        EventLog.getInstance().logEvent(new Event(
+                "A new roll, which the name of" + wish.getName() + "is added to the history"));
     }
 
     // EFFECTS: returns an int that represents the number of total rolls done so far
@@ -70,7 +71,8 @@ public class RollsHistory implements Writable {
     // EFFECTS: removes the Roll at the end of the list
     public void removeLatestRoll() {
         userRollList.remove(userRollList.size() - 1);
-        EventLog.getInstance().logEvent(new Event("Removed the latest roll from the history"));
+        EventLog.getInstance().logEvent(new Event(
+                "A new roll, which the name of" + this.getNextRoll().getName() + "is added to the history"));
     }
 
     // Gotten from lab 5

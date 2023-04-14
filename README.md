@@ -60,3 +60,10 @@ menu of the UI
 a character sticker if successful. The background should turn red if unsuccessful.
 - You can save the state of my application by choosing the "Save Rolls" option on the menu.
 - You can reload the state of my application by choosing the "Load Rolls" option on the menu.
+
+# Phase 4: Task 2
+It did not work because I could not find out how to make the event log print out after the window closes. There is code 
+there that can be use to print out the events, but I could not fingure out the last part, where these events are printed
+out in the end. Specifically, I have found out how to take a key event in a function and close the window when the right
+event is pressed. Afterwards the log can simply be print out. However, I do not know where in the package I am supposed
+to incorporate this method so it works seamlessly with my UI.

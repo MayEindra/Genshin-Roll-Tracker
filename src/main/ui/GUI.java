@@ -1,5 +1,7 @@
 package ui;
 
+import model.Event;
+import model.EventLog;
 import model.Rarity;
 import model.Roll;
 
@@ -9,6 +11,8 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -47,6 +51,14 @@ public class GUI extends JFrame implements ListSelectionListener {
         this.ui = ui;
     }
 
+    protected void processWindowEvent(WindowEvent e) {
+        super.processWindowEvent(e);
+        if (e.getID() == WindowEvent.WINDOW_CLOSING) {
+            System.exit(0);
+            printAllLog();
+        }
+    }
+
     //Modifies: this
     //Effects: Runs the ui by showing the appropriate list of options to users
     public void run() {
@@ -69,7 +81,12 @@ public class GUI extends JFrame implements ListSelectionListener {
         add(optionSplitPane);
         setMinimumSize(new Dimension(800,600));
         setVisible(true);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        addWindowListener(new java.awt.event.WindowAdapter() {
+//            public void windowClosing(java.awt.event.WindowEvent e) {
+//                System.exit(0);
+//            }
+//        });
         startAddRollListener();
     }
 
@@ -260,6 +277,14 @@ public class GUI extends JFrame implements ListSelectionListener {
     public void repaint() {
         mainPanel.removeAll();
         mainPanel.repaint();
+    }
+
+
+    // Effects: Print all event logs
+    private void printAllLog() {
+        for (Event next: EventLog.getInstance()) {
+            System.out.println("\n" + next.toString());
+        }
     }
 
 }

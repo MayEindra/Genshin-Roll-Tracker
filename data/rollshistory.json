@@ -1,27 +1,17 @@
 {"userRollList": [
     {
-        "name": "one",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "k",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     },
     {
-        "name": "one",
-        "type": "WEAPON",
-        "rarity": "threeStar"
+        "name": "k",
+        "type": "CHARACTER",
+        "rarity": "fourStar"
     },
     {
-        "name": "one",
-        "type": "WEAPON",
-        "rarity": "threeStar"
-    },
-    {
-        "name": "one",
-        "type": "WEAPON",
-        "rarity": "threeStar"
-    },
-    {
-        "name": "yuu",
-        "type": "WEAPON",
+        "name": "k",
+        "type": "CHARACTER",
         "rarity": "fourStar"
     }
 ]}
