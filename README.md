@@ -91,3 +91,15 @@ A new roll, with the name of GG is added to the history
 /***************************
 
 # Phase 4: Task 3
+One way I would refactor the project would be to improve the functionality of the "chanceOfFiveStar" method. This method
+has a nested if and is a bit inefficient as it essentially does the same functions twice. As of right now, I do not have
+the knowledge to better improve it, but I believe with time and research, a more effective way of doing the same 
+function can be found
+
+The advantages of the changing this method would be that:
+1. It is not efficient, and so takes more time to run
+2. If someone wanted to change function, or add another function onto the method, it would be difficult to make those
+changes
+
+The disadvantages of the changing this method would be that:
+1. The current code is not very complex, and so is easy to be understood. Refactoring it might increase the complexity
