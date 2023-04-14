@@ -51,12 +51,13 @@ public class GUI extends JFrame implements ListSelectionListener {
         this.ui = ui;
     }
 
-    protected void processWindowEvent(WindowEvent e) {
-        super.processWindowEvent(e);
-        if (e.getID() == WindowEvent.WINDOW_CLOSING) {
-            System.exit(0);
-            printAllLog();
+    // Effects: Print all event logs
+    private void printEventLogs() {
+        System.out.println("\n*************************");
+        for (Event event: EventLog.getInstance()) {
+            System.out.println("\n" + event.toString());
         }
+        System.out.println("***************************");
     }
 
     //Modifies: this
@@ -81,12 +82,7 @@ public class GUI extends JFrame implements ListSelectionListener {
         add(optionSplitPane);
         setMinimumSize(new Dimension(800,600));
         setVisible(true);
-//        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-//        addWindowListener(new java.awt.event.WindowAdapter() {
-//            public void windowClosing(java.awt.event.WindowEvent e) {
-//                System.exit(0);
-//            }
-//        });
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         startAddRollListener();
     }
 
@@ -150,6 +146,13 @@ public class GUI extends JFrame implements ListSelectionListener {
             printInfo.remove(lastItem2);
             revalidate();
         };
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLogs();
+            }
+        });
     }
 
     //Requires: valid rarity and type of item
@@ -278,13 +281,4 @@ public class GUI extends JFrame implements ListSelectionListener {
         mainPanel.removeAll();
         mainPanel.repaint();
     }
-
-
-    // Effects: Print all event logs
-    private void printAllLog() {
-        for (Event next: EventLog.getInstance()) {
-            System.out.println("\n" + next.toString());
-        }
-    }
-
 }

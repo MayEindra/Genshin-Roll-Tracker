@@ -1,17 +1,32 @@
 {"userRollList": [
     {
-        "name": "k",
+        "name": "may",
+        "type": "WEAPON",
+        "rarity": "fiveStar"
+    },
+    {
+        "name": "lol",
         "type": "CHARACTER",
         "rarity": "fourStar"
     },
     {
-        "name": "k",
+        "name": "popopopo",
         "type": "CHARACTER",
-        "rarity": "fourStar"
+        "rarity": "fiveStar"
+    },
+    {
+        "name": "popopopo",
+        "type": "CHARACTER",
+        "rarity": "fiveStar"
     },
     {
         "name": "k",
+        "type": "WEAPON",
+        "rarity": "threeStar"
+    },
+    {
+        "name": "LL",
         "type": "CHARACTER",
-        "rarity": "fourStar"
+        "rarity": "fiveStar"
     }
 ]}

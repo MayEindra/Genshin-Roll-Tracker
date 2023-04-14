@@ -25,7 +25,7 @@ public class RollsHistory implements Writable {
     public void addRoll(Roll wish) {
         userRollList.add(wish);
         EventLog.getInstance().logEvent(new Event(
-                "A new roll, which the name of" + wish.getName() + "is added to the history"));
+                "A new roll, with the name of " + wish.getName() + " is added to the history"));
     }
 
     // EFFECTS: returns an int that represents the number of total rolls done so far
@@ -70,9 +70,9 @@ public class RollsHistory implements Writable {
     // MODIFIES: userRollList
     // EFFECTS: removes the Roll at the end of the list
     public void removeLatestRoll() {
-        userRollList.remove(userRollList.size() - 1);
         EventLog.getInstance().logEvent(new Event(
-                "A new roll, which the name of" + this.getNextRoll().getName() + "is added to the history"));
+                "A new roll, with the name of " + this.getNextRoll().getName() + " is added to the history"));
+        userRollList.remove(userRollList.size() - 1);
     }
 
     // Gotten from lab 5
@@ -80,7 +80,7 @@ public class RollsHistory implements Writable {
     // MODIFIES: userRollList
     // EFFECTS: removes the Roll at the end of the list and returns it
     public Roll getNextRoll() {
-        return userRollList.remove(userRollList.size() - 1);
+        return userRollList.get(userRollList.size() - 1);
     }
 
     // EFFECTS: outputs true if the item has been obtained at least once, false otherwise
@@ -124,6 +124,4 @@ public class RollsHistory implements Writable {
         }
         return jsonArray;
     }
-
-
 }

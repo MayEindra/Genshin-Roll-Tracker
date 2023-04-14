@@ -62,8 +62,32 @@ a character sticker if successful. The background should turn red if unsuccessfu
 - You can reload the state of my application by choosing the "Load Rolls" option on the menu.
 
 # Phase 4: Task 2
-It did not work because I could not find out how to make the event log print out after the window closes. There is code 
-there that can be use to print out the events, but I could not fingure out the last part, where these events are printed
-out in the end. Specifically, I have found out how to take a key event in a function and close the window when the right
-event is pressed. Afterwards the log can simply be print out. However, I do not know where in the package I am supposed
-to incorporate this method so it works seamlessly with my UI.
+/*************************
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of may is added to the history
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of lol is added to the history
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of popopopo is added to the history
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of popopopo is added to the history
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of k is added to the history
+
+Thu Apr 13 21:04:05 PDT 2023
+A new roll, with the name of LL is added to the history
+
+Thu Apr 13 21:04:15 PDT 2023
+A new roll, with the name of GG is added to the history
+
+Thu Apr 13 21:04:17 PDT 2023
+A new roll, with the name of GG is added to the history
+
+/***************************
+
+# Phase 4: Task 3
